@@ -3,13 +3,15 @@
 **Project:** Student Learning Portal System (DCOMP 114 Database Systems + PROG211 OOP 1)
 **Database:** `learning_portal_db` on PostgreSQL 18
 **Group:** Mohamed Sheriff Kabia, Alfred Vandi, Haja Amie Sombie
+**Tested on:** PostgreSQL 18.6 (Windows), pgAdmin 4
+**Result: all 30 tests passed (30 / 30).**
 
 ## How to use this file
 
 1. Run the scripts `00` to `07` in order, then come back here.
 2. Run the tests **in the order shown**. Some tests add a row and then remove it again in a clean-up step, so the sample data is the same at the end.
 3. Run one statement at a time (highlight it and press F5).
-4. Compare what pgAdmin shows with **Expected**, then tick **Pass** or **Fail** and note the screenshot name. The expected values were worked out from the sample data in `02_sample_data.sql`.
+4. Compare what pgAdmin shows with **Expected**, then tick **Pass** or **Fail**. The expected values were worked out from the sample data in `02_sample_data.sql`. In our run every test was ticked **Pass**.
 5. For a test that must give an error, the error message is the expected result. The exact numbers in a message can differ a little, but the start of the message should match.
 6. Test 14 depends on today's date, because Assignment 3 is due on 18 December 2026. Run the tests before that date.
 7. Test 26 expects an empty audit log at the start. Check with `SELECT COUNT(*) FROM audit_logs;` before Test 10. If it is not 0, run `TRUNCATE audit_logs RESTART IDENTITY;` first.
@@ -38,7 +40,7 @@ ORDER BY course_code, assignment_title;
 | PROG101 | Lab 1: Variables and Loops | 9.00 | 10.00 | 90.00 | A |
 | PROG211 | Assignment 1: Classes and Objects | 22.00 | 25.00 | 88.00 | A |
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 2: v_course_roster
 **Checks:** the roster lists the students of one course.
@@ -52,7 +54,7 @@ ORDER BY student_name;
 
 **Expected:** 6 rows, all active: Abdul Conteh, Aminata Bangura, Fatmata Sesay, Ibrahim Turay, Isatu Mansaray, Mariama Koroma.
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 3: v_lecturer_workload
 **Checks:** courses, active students, assignments and submissions still to grade for each lecturer.
@@ -72,7 +74,7 @@ ORDER BY lecturer_name;
 | Isata Kallon | 3 | 11 | 5 | 0 |
 | Joseph Davies | 2 | 8 | 3 | 3 |
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 4: v_pending_submissions
 **Checks:** submissions with no grade yet.
@@ -93,7 +95,7 @@ ORDER BY course_code, assignment_title, student_name;
 | PROG211 | Assignment 2: Inheritance and Polymorphism | Aminata Bangura | true |
 | PROG211 | Assignment 2: Inheritance and Polymorphism | Fatmata Sesay | false |
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 5: v_course_performance
 **Checks:** the average result for each course.
@@ -118,7 +120,7 @@ ORDER BY course_code;
 | PROG211 | 4 | 81.00 |
 | SWE201 | 3 | 81.11 |
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ---
 
@@ -133,7 +135,7 @@ WHERE schemaname = 'public' AND indexname LIKE 'idx\_%';
 
 **Expected:** 13
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 7: PostgreSQL uses an index
 Run these lines one at a time.
@@ -147,7 +149,7 @@ RESET enable_seqscan;
 
 **Expected:** the plan mentions `idx_users_last_name` (Index Scan or Bitmap Index Scan). Without the `SET` line, PostgreSQL may choose a Seq Scan, because the table has only 18 rows. That is normal.
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ---
 
@@ -165,7 +167,7 @@ SELECT fn_letter_grade(85)    AS g85,
 
 **Expected:** A, B, C, D, F, and an empty (NULL) value for the last one.
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 9: fn_student_average and fn_student_gpa
 ```sql
@@ -189,7 +191,7 @@ ORDER BY u.username;
 
 `lamin.samura` has no graded work, so both values are NULL.
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ---
 
@@ -208,7 +210,7 @@ ORDER BY c.course_code;
 
 **Expected:** 2 rows: BIS201 active, BUS101 active.
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 11: enrolling twice is refused
 ```sql
@@ -224,7 +226,7 @@ WHERE student_id = fn_user_id('lamin.samura') AND course_id = fn_course_id('BIS2
 ```
 Expected: DELETE 1
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 12: a course that does not exist
 ```sql
@@ -233,7 +235,7 @@ CALL sp_enrol_student(fn_user_id('lamin.samura'), 9999);
 
 **Expected error:** `Course 9999 does not exist`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 13: a dropped enrolment is made active again
 Ibrahim Turay dropped MATH102 in the sample data.
@@ -254,7 +256,7 @@ WHERE student_id = fn_user_id('ibrahim.turay') AND course_id = fn_course_id('MAT
 ```
 Expected: UPDATE 1
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 14: sp_submit_assignment works
 Isatu Mansaray is enrolled in DCOMP114 and has no submissions there.
@@ -283,7 +285,7 @@ WHERE student_id = fn_user_id('isatu.mansaray')
 ```
 Expected: DELETE 2
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 15: submitting for a course you are not enrolled in
 Lamin Samura only takes BUS101.
@@ -295,7 +297,7 @@ CALL sp_submit_assignment(fn_assignment_id('Assignment 3: Triggers and Procedure
 
 **Expected error:** `Student 18 is not actively enrolled in the course of assignment ...`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 16: submitting twice is refused
 ```sql
@@ -305,7 +307,7 @@ CALL sp_submit_assignment(fn_assignment_id('Assignment 2: SQL Queries'),
 
 **Expected error:** `Student 7 has already submitted assignment ...`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 17: sp_record_grade works
 ```sql
@@ -327,7 +329,7 @@ WHERE submission_id = fn_submission_id('fatmata.sesay', 'Assignment 2: Inheritan
 ```
 Expected: DELETE 1
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 18: the wrong lecturer cannot grade
 Hannah Thomas teaches Business, not PROG211.
@@ -339,7 +341,7 @@ CALL sp_record_grade(fn_submission_id('fatmata.sesay', 'Assignment 2: Inheritanc
 
 **Expected error:** `Lecturer 6 does not teach the course of this submission`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 19: a score above the maximum is refused
 ```sql
@@ -349,7 +351,7 @@ CALL sp_record_grade(fn_submission_id('fatmata.sesay', 'Assignment 2: Inheritanc
 
 **Expected error:** `Score 30 must be between 0 and 25.00`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ---
 
@@ -371,7 +373,7 @@ UPDATE users SET phone = '+23276528190' WHERE username = 'lamin.samura';
 ```
 Expected: UPDATE 1
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 21: the late flag is set by the trigger
 The insert says `is_late = false`, but the submission time is after the due date, so the trigger must change it.
@@ -396,7 +398,7 @@ WHERE student_id = fn_user_id('isatu.mansaray')
 ```
 Expected: DELETE 1
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 22: the score limit trigger
 Assignment 1 of DCOMP114 has a maximum score of 20.
@@ -408,7 +410,7 @@ WHERE submission_id = fn_submission_id('fatmata.sesay', 'Assignment 1: ERD and N
 
 **Expected error:** `Score 25.00 is higher than the maximum score 20.00 for this assignment`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 23: only the lecturer of the course can be the grader
 ```sql
@@ -418,7 +420,7 @@ WHERE submission_id = fn_submission_id('fatmata.sesay', 'Assignment 1: ERD and N
 
 **Expected error:** `Lecturer 6 does not teach the course of this submission`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 24: the role trigger
 Joseph Davies is a lecturer, so he cannot be added to the students table.
@@ -431,7 +433,7 @@ VALUES (fn_user_id('joseph.davies'), 'STU-2026-099',
 
 **Expected error:** `User 3 has role lecturer, but table students needs role student`
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 25: the audit trigger
 ```sql
@@ -455,7 +457,7 @@ WHERE submission_id = fn_submission_id('fatmata.sesay', 'Assignment 1: ERD and N
 ```
 Expected: UPDATE 1
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ### Test 26: the full audit history
 ```sql
@@ -464,7 +466,7 @@ SELECT log_id, table_name, action FROM audit_logs ORDER BY log_id;
 
 **Expected:** 4 rows if you ran the tests in this order and nothing else changed a grade: INSERT (Test 17), DELETE (Test 17 clean-up), UPDATE (Test 25), UPDATE (Test 25 clean-up). Failed statements (Tests 22 and 23) leave no rows, because the trigger cancelled them.
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ---
 
@@ -481,7 +483,7 @@ Open `08_transactions.sql` and run it step by step.
 
 Final check at the end of the file: enrolments 36, grades 32, submissions 37.
 
-Result: [ ] Pass  [ ] Fail  Screenshot: ______
+Result: [x] Pass  [ ] Fail
 
 ---
 
@@ -497,10 +499,10 @@ TRUNCATE audit_logs RESTART IDENTITY;
 
 | Part | Tests | Passed |
 |---|---|---|
-| Views | 1 to 5 | ____ / 5 |
-| Indexes | 6 to 7 | ____ / 2 |
-| Functions | 8 to 9 | ____ / 2 |
-| Stored procedures | 10 to 19 | ____ / 10 |
-| Triggers | 20 to 26 | ____ / 7 |
-| Transactions | Demos 1 to 4 | ____ / 4 |
-| **Total** | | ____ / 30 |
+| Views | 1 to 5 | 5 / 5 |
+| Indexes | 6 to 7 | 2 / 2 |
+| Functions | 8 to 9 | 2 / 2 |
+| Stored procedures | 10 to 19 | 10 / 10 |
+| Triggers | 20 to 26 | 7 / 7 |
+| Transactions | Demos 1 to 4 | 4 / 4 |
+| **Total** | | **30 / 30** |

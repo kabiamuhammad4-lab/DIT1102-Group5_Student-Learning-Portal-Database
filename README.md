@@ -1,8 +1,8 @@
 # Student Learning Portal System: PostgreSQL Database
 
-**Module:** DCOMP 114 Database Systems, Limkokwing University of Creative Technology, Sierra Leone
-**Project:** Group project, PostgreSQL database for an OOP 1 full-stack application
-**Group:** Mohamed Sheriff Kabia, Alfred Vandi, Haja Amie Sombie
+- **Module:** DCOMP 114 Database Systems, Limkokwing University of Creative Technology, Sierra Leone
+- **Project:** Group project, PostgreSQL database for an OOP 1 full-stack application
+- **Group:** Mohamed Sheriff Kabia, Alfred Vandi, Haja Amie Sombie
 
 ## 1. What this project is
 
